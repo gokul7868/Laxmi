@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gokul's Return Gift 🎁</title>
+
+<style>
+:root {
+  --bg: #eef0ff;
+  --card: #ffffff;
+  --ink: #1d1a4a;
+  --line: #d5d8fa;
+  --acc: #4b3fe0;
+  --sun: #ffc93c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.6 system-ui, sans-serif;
+}
+
+main { max-width: 620px; margin: auto; }
+
+h1 { font-size: 28px; line-height: 1.3; }
+
+section {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  padding: 14px;
+  margin: 12px 0;
+}
+
+textarea {
+  width: 100%;
+  height: 100px;
+  background: #121033;
+  color: #ffe9a8;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px;
+  font: 15px/1.5 monospace;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  border: 2px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 30px;
+  padding: 7px 14px;
+  margin: 6px 4px 0 0;
+  cursor: pointer;
+}
+
+button:hover { transform: translateY(-2px); }
+
+.go {
+  background: var(--sun);
+  border-color: var(--sun);
+  color: #1d1a4a;
+}
+
+table { width: 100%; border-collapse: collapse; }
+
+th, td {
+  text-align: left;
+  padding: 7px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+th { color: var(--acc); }
+
+#al {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 14px;
+}
+
+.photo {
+  background: white;
+  color: #1d1a4a;
+  padding: 8px;
+  border-radius: 6px;
+  box-shadow: 0 6px 16px #0003;
+  text-align: center;
+  cursor: pointer;
+}
+
+.photo div {
+  aspect-ratio: 1;
+  background: #e4e2ff center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+}
+
+[hidden] { display: none !important; }
+
+#win {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: #0b0926e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+#win section {
+  text-align: center;
+  width: 100%;
+  max-width: 350px;
+}
+
+#wp {
+  width: 170px;
+  height: 170px;
+  margin: auto;
+  border-radius: 50%;
+  border: 6px solid var(--sun);
+  background: #e4e2ff center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+}
+
+.confetti {
+  position: fixed;
+  top: -30px;
+  pointer-events: none;
+  animation: fall 3s linear forwards;
+  z-index: 10;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(720deg); }
+}
+
+#bowl { font-size: 30px; min-height: 48px; }
+
+@media (max-width: 420px) {
+  body { padding: 10px; }
+  h1 { font-size: 24px; }
+  section { padding: 12px; }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<h1>Gokul, this return gift is for you 🎁</h1>
+
+<p>
+நீ எனக்காக ஒரு website உருவாக்கினாய். அதற்குப் பரிசாக,
+நான் உனக்காக ஒரு சின்ன SQL ஆச்சரியத்தைத் தயார் செய்திருக்கிறேன்.
+ஐந்து queries-யையும் இயக்கிப் பார்! 💖 — Laxmi💙🤍<se ction id="friend" hidden style="text-align:center">
+  <h2>The best friend I've found over time… Gokul 💖</h2>
+
+  <figure class="photo" id="friendPhoto" style="max-width:220px;margin:auto">
+    <div id="friendImage">📷</div>
+    My Best Friend 👑
+  </figure>
+
+  <p id="friendMessage"></p>
+</section>
+
+<section>
+  <b id="title"></b>
+  <p id="guide"></p>
+
+  <textarea id="query" spellcheck="false"
+    autocapitalize="off" aria-label="SQL query"></textarea>
+
+  <div id="keywords"></div>
+
+  <button class="go" id="run">▶ Run Query</button>
+  <button id="answer">💡 Show Answer</button>
+  <button id="clear">Clear</button>
+
+  <p id="message" role="status"></p>
+  <div id="result" style="overflow-x:auto"></div>
+
+  <button class="go" id="next" hidden>Next Query ➡</button>
+</section>
+
+<section id="ending" hidden>
+  <h1>Thank You, Gokul 💖</h1>
+
+  <p>
+    Thank you so much for the effort you put into making this
+    for me and cheering me up. I'm not upset anymore.
+    Your favourite gulab jamun treat is ready! 🍯
+  </p>
+
+  <button id="jamun">Give Gokul a Jamun (0/5)</button>
+  <p id="bowl"></p>
+
+  <button class="go" id="hug">Send Gokul a Hug 🤗</button>
+  <button id="again">Play Again</button>
+</section>
+
+<input type="file" id="file" accept="image/*" hidden>
+
+<div id="win" role="dialog" aria-modal="true" hidden>
+  <section>
+    <div id="wp">🥳</div>
+    <h2>Congratulations!</h2>
+    <p id="winMessage"></p>
+    <button id="upload">Add My Photo 📷</button>
+    <button class="go" id="continue">Next Query ➡</button>
+  </section>
+</div>
+
+<section id="photos" hidden>
+  <h2>Our Photos 📸</h2>
+  <p>Tap a frame to add a photo.</p>
+  <div id="album"></div>
+</section>
+
+</main>
+
+<script>
+const $ = selector => document.querySelector(selector);
+
+const DB = {
+  friends: [
+    { id: 1, name: "Gokul", role: "Website Developer",
+      status: "Best Friend" },
+    { id: 2, name: "Laxmi", role: "Data Analyst",
+      status: "Me" }
+  ],
+
+  treats: [
+    { id: 1, friend: "Gokul", item: "Gulab Jamun 🍯",
+      quantity: "Unlimited" }
+  ],
+
+  thanks: [
+    { id: 1, message: "Thank you, Gokul, for making a website for me 🥹" },
+    { id: 2, message: "The way you said sorry was so cute 💖" },
+    { id: 3, message: "May our friendship last forever 🤝" }
+  ],
+
+  photos: [
+    { id: 1, caption: "First Selfie 🤳" },
+    { id: 2, caption: "Food Outing 🍗" },
+    { id: 3, caption: "Trip Memory 🌴" },
+    { id: 4, caption: "Best Day 💖" }
+  ]
+};
+
+const queries = [
+  {
+    title: "Query 1: Who has become my best friend?",
+    guide: "Find the person whose status is 'Best Friend'.",
+    sql: "SELECT name FROM friends WHERE status = 'Best Friend';"
+  },
+  {
+    title: "Query 2: Our Gang",
+    guide: "Display every record from the friends table.",
+    sql: "SELECT * FROM friends;"
+  },
+  {
+    title: "Query 3: Gokul's Favourite Treat",
+    guide: "Find Gokul's favourite treat in the treats table.",
+    sql: "SELECT item FROM treats WHERE friend = 'Gokul';"
+  },
+  {
+    title: "Query 4: A Message for You",
+    guide: "Display all the messages from the thanks table.",
+    sql: "SELECT message FROM thanks;"
+  },
+  {
+    title: "Query 5: Our Memories",
+    guide: "Display the photo records in ID order.",
+    sql: "SELECT * FROM photos ORDER BY id;"
+  }
+];
+
+let current = 0;
+let photoTarget = 0;
+let uploadedPhotos = {};
+
+try {
+  uploadedPhotos = JSON.parse(
+    localStorage.getItem("gokulPhotos")
+  ) || {};
+} catch (error) {
+  uploadedPhotos = {};
+}
+
+function executeSQL(sql) {
+  const match = sql.trim().match(
+    /^select\s+(.+?)\s+from\s+(\w+)(?:\s+where\s+(\w+)\s*=\s*['‘’](.*?)['‘’])?(?:\s+order\s+by\s+(\w+)(\s+asc|\s+desc)?)?\s*;?$/i
+  );
+
+  if (!match) {
+    throw "Use SELECT ... FROM table, optionally with WHERE or ORDER BY.";
+  }
+
+  const [, selected, table, whereColumn, whereValue,
+    orderColumn, direction] = match;
+
+  let rows = DB[table.toLowerCase()];
+
+  if (!rows) throw "Table not found: " + table;
+
+  const availableColumns = Object.keys(rows[0]);
+
+  let columns = selected.trim() === "*"
+    ? availableColumns
+    : selected.toLowerCase().split(",").map(x => x.trim());
+
+  for (const column of [...columns, whereColumn, orderColumn]) {
+    if (column && !availableColumns.includes(column.toLowerCase())) {
+      throw "Column not found: " + column;
+    }
+  }
+
+  if (whereColumn) {
+    rows = rows.filter(row =>
+      String(row[whereColumn.toLowerCase()]).toLowerCase() ===
+      whereValue.toLowerCase()
+    );
+  }
+
+  rows = [...rows];
+
+  if (orderColumn) {
+    const column = orderColumn.toLowerCase();
+    rows.sort((a, b) => {
+      const result = a[column] > b[column] ? 1 :
+        a[column] < b[column] ? -1 : 0;
+
+      return /desc/i.test(direction || "") ? -result : result;
+    });
+  }
+
+  return [
+    columns,
+    rows.map(row => columns.map(column => row[column]))
+  ];
+}
+
+function renderQuery() {
+  $("#title").textContent = queries[current].title;
+  $("#guide").textContent = queries[current].guide;
+  $("#query").value = "";
+  $("#result").innerHTML = "";
+  $("#message").textContent =
+    "Use the keyword buttons to build your SQL query 👇";
+  $("#next").hidden = true;
+}
+
+const keywords = [
+  "SELECT", "*", "name", "message", "item", "FROM",
+  "friends", "thanks", "photos", "treats",
+  "WHERE status =", "'Best Friend'", "WHERE friend =",
+  "'Gokul'", "ORDER BY id"
+];
+
+keywords.forEach(word => {
+  const button = document.createElement("button");
+  button.textContent = word;
+
+  button.onclick = () => {
+    $("#query").value +=
+      ($("#query").value ? " " : "") + word;
+    $("#query").focus();
+  };
+
+  $("#keywords").append(button);
+});
+
+function celebrate() {
+  for (let i = 0; i < 35; i++) {
+    const piece = document.createElement("span");
+    piece.className = "confetti";
+    piece.textContent = ["🎉", "💖", "✨", "🎊", "💝"][
+      Math.floor(Math.random() * 5)
+    ];
+
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.fontSize = 18 + Math.random() * 24 + "px";
+    piece.style.animationDelay = Math.random() * 1.5 + "s";
+
+    document.body.append(piece);
+    setTimeout(() => piece.remove(), 4500);
+  }
+}
+
+function renderAlbum() {
+  $("#album").innerHTML = "";
+
+  DB.photos.forEach(photo => {
+    const frame = document.createElement("figure");
+    frame.className = "photo";
+    frame.tabIndex = 0;
+
+    const image = document.createElement("div");
+
+    if (uploadedPhotos[photo.id]) {
+      image.style.backgroundImage =
+        `url("${uploadedPhotos[photo.id]}")`;
+    } else {
+      image.textContent = "📷";
+    }
+
+    frame.append(image, document.createTextNode(photo.caption));
+
+    frame.onclick = () => {
+      photoTarget = photo.id;
+      $("#file").click();
+    };
+
+    frame.onkeydown = event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        frame.click();
+      }
+    };
+
+    $("#album").append(frame);
+  });
+}
+
+function updateFriendPhoto() {
+  const photo = uploadedPhotos[0];
+
+  if (photo) {
+    $("#friend").hidden = false;
+    $("#friendImage").textContent = "";
+    $("#friendImage").style.backgroundImage = `url("${photo}")`;
+    $("#wp").textContent = "";
+    $("#wp").style.backgroundImage = `url("${photo}")`;
+    $("#upload").textContent = "Change My Photo 📷";
+    $("#friendMessage").textContent =
+      "Photo saved! My best friend forever 💖";
+  } else {
+    $("#friendMessage").textContent =
+      "Tap the photo to upload Gokul's picture 👆";
+  }
+}
+
+function showWin() {
+  $("#winMessage").textContent = current === 4
+    ? "You completed all five SQL queries! 🏆"
+    : `Query ${current + 1} completed successfully! 🎉`;
+
+  $("#continue").textContent = current === 4
+    ? "See Your Surprise 🎁"
+    : "Next Query ➡";
+
+  $("#next").hidden = current === 4;
+  updateFriendPhoto();
+  $("#win").hidden = false;
+  celebrate();
+}
+
+$("#run").onclick = () => {
+  try {
+    const [columns, rows] = executeSQL($("#query").value);
+
+    const expected = executeSQL(queries[current].sql);
+
+    const table = document.createElement("table");
+    const header = document.createElement("tr");
+
+    columns.forEach(column => {
+      const th = document.createElement("th");
+      th.textContent = column;
+      header.append(th);
+    });
+
+    table.append(header);
+
+    rows.forEach(row => {
+      const tr = document.createElement("tr");
+
+      row.forEach(value => {
+        const td = document.createElement("td");
+        td.textContent = value;
+        tr.append(td);
+      });
+
+      table.append(tr);
+    });
+
+    $("#result").replaceChildren(table);
+
+    const correct =
+      JSON.stringify([columns, rows]) ===
+      JSON.stringify(expected);
+
+    if (correct) {
+      $("#message").textContent = "🎉 Correct! Well done!";
+      if (current === 0) $("#friend").hidden = false;
+      showWin();
+    } else {
+      $("#message").textContent =
+        "Almost! Your SQL works, but try to match the challenge. 🤏";
+    }
+  } catch (error) {
+    $("#message").textContent = "❌ " + error;
+    $("#result").innerHTML = "";
+  }
+};
+
+$("#answer").onclick = () => {
+  $("#query").value = queries[current].sql;
+};
+
+$("#clear").onclick = () => {
+  $("#query").value = "";
+  $("#result").innerHTML = "";
+  $("#message").textContent = "";
+};
+
+$("#next").onclick = () => {
+  if (current < 4) {
+    current++;
+    renderQuery();
+  }
+};
+
+$("#continue").onclick = () => {
+  $("#win").hidden = true;
+
+  if (current < 4) {
+    current++;
+    renderQuery();
+    $("#title").scrollIntoView({ behavior: "smooth" });
+  } else {
+    $("#ending").hidden = false;
+    $("#photos").hidden = false;
+    renderAlbum();
+    celebrate();
+    $("#ending").scrollIntoView({ behavior: "smooth" });
+  }
+};
+
+$("#upload").onclick = () => {
+  photoTarget = 0;
+  $("#file").click();
+};
+
+$("#friendPhoto").onclick = () => {
+  photoTarget = 0;
+  $("#file").click();
+};
+
+$("#file").onchange = event => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    $("#message").textContent = "Please select an image file.";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    const image = new Image();
+
+    image.onload = () => {
+      const scale = Math.min(
+        1, 600 / Math.max(image.width, image.height)
+      );
+
+      const canvas = document.createElement("canvas");
+      canvas.width = image.width * scale;
+      canvas.height = image.height * scale;
+
+      canvas.getContext("2d").drawImage(
+        image, 0, 0, canvas.width, canvas.height
+      );
+
+      uploadedPhotos[photoTarget] =
+        canvas.toDataURL("image/jpeg", 0.8);
+
+      try {
+        localStorage.setItem(
+          "gokulPhotos", JSON.stringify(uploadedPhotos)
+        );
+      } catch (error) {
+        $("#message").textContent =
+          "The photo could not be saved permanently in this browser.";
+      }
+
+      renderAlbum();
+      updateFriendPhoto();
+    };
+
+    image.src = reader.result;
+  };
+
+  reader.readAsDataURL(file);
+  event.target.value = "";
+};
+
+let jamunCount = 0;
+
+$("#jamun").onclick = () => {
+  if (jamunCount >= 5) return;
+
+  jamunCount++;
+  $("#bowl").textContent =
+    "🟤".repeat(jamunCount) +
+    (jamunCount === 5 ? " Sweet friendship! 😋" : "");
+
+  $("#jamun").textContent =
+    `Give Gokul a Jamun (${jamunCount}/5)`;
+
+  if (jamunCount === 5) celebrate();
+};
+
+$("#hug").onclick = () => {
+  $("#hug").textContent = "Hug Sent! 🤗💖";
+  celebrate();
+};
+
+$("#again").onclick = () => {
+  current = 0;
+  jamunCount = 0;
+
+  $("#ending").hidden = true;
+  $("#photos").hidden = true;
+  $("#bowl").textContent = "";
+  $("#jamun").textContent = "Give Gokul a Jamun (0/5)";
+  $("#hug").textContent = "Send Gokul a Hug 🤗";
+
+  renderQuery();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+renderQuery();
+updateFriendPhoto();
+</script>
+</body>
+</html>
